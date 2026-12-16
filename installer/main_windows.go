@@ -73,14 +73,19 @@ func paint(h uintptr) {
 	state.Lock()
 	line, p := state.line, state.percent
 	state.Unlock()
-	color(h, box(0, 0, 500, 304), 0x21140e)
-	text(h, 30, 19, 250, 27, "V R E E L    /    2 3", 1, 0xffca8f, 0)
-	text(h, 260, 19, 210, 27, "SOFT    •    WINDOWS x64", 0, 0xcebba8, 2)
+	color(h, box(0, 0, 500, 304), 0x291e18)
+	text(h, 30, 19, 250, 27, "V R E E L    /    2 3", 1, 0xffb6a8, 0)
+	text(h, 260, 19, 210, 27, "FLOW    •    WINDOWS x64", 0, 0xcebba8, 2)
 	heading := "Установка VREEL"
 	if busy {
 		heading = "Устанавливаем VREEL"
+	} else if upgrading {
+		heading = "Обновление VREEL"
+		if line == "" {
+			line = "Soft Preview 1   →   Flow Preview 2"
+		}
 	} else if installed {
-		line = "Установленная версия    ·    Soft Preview 1"
+		line = "Установленная версия    ·    Flow Preview 2"
 		heading = "VREEL уже установлен"
 	}
 	text(h, 30, 59, 445, 44, heading, 2, 0xfffaf4, 0)
@@ -90,17 +95,20 @@ func paint(h uintptr) {
 	text(h, 31, 110, 440, 28, line, 3, 0xe9d5bf, 0)
 	color(h, box(32, 153, 436, 5), 0x493729)
 	if p > 0 {
-		color(h, box(32, 153, 436*p/100, 5), 0xffca8f)
+		color(h, box(32, 153, 436*p/100, 5), 0xffb6a8)
 	}
 	sub := "Ярлыки на рабочем столе и в меню «Пуск»"
+	if upgrading {
+		sub = "Библиотека и настройки сохранятся."
+	}
 	if busy {
 		sub = "После установки лаунчер откроется сам."
 	}
 	text(h, 31, 171, 438, 27, sub, 0, 0xcebba8, 0)
 }
 func drawButton(h uintptr, r rect, flags uint32) {
-	color(h, r, 0x21140e)
-	bg := uintptr(0xffca8f)
+	color(h, r, 0x291e18)
+	bg := uintptr(0xffb6a8)
 	if flags&1 != 0 {
 		bg = 0xe6a66f
 	}
@@ -112,6 +120,9 @@ func drawButton(h uintptr, r rect, flags uint32) {
 	gd("SelectObject", h, pen)
 	gd("DeleteObject", b)
 	label := "Установить"
+	if upgrading {
+		label = "Обновить"
+	}
 	if installed {
 		label = "Открыть VREEL"
 	}
@@ -260,6 +271,8 @@ func start() error {
 	}
 	defer windows.CloseHandle(mutex)
 	installed = registered() && exists(filepath.Join(dir, app))
+	upgrading = installed && !current()
+	installed = installed && !upgrading
 	instance, _, _ = windows.NewLazySystemDLL("kernel32.dll").NewProc("GetModuleHandleW").Call(0)
 	dc := user("GetDC", 0)
 	dpi = int(gd("GetDeviceCaps", dc, 88))

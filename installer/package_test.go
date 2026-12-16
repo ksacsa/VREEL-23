@@ -65,3 +65,27 @@ func TestOffline(t *testing.T) {
 		t.Fatal(e, entries)
 	}
 }
+func TestRollback(t *testing.T) {
+	d := t.TempDir()
+	name := filepath.Join(d, "mock")
+	if e := os.WriteFile(name, nil, 0600); e != nil {
+		t.Fatal(e)
+	}
+	edits := []change{{"mock", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", []byte("new")}}
+	if e := applyUpdate(context.Background(), d, edits, func() error { return context.Canceled }); e == nil {
+		t.Fatal("commit error swallowed")
+	}
+	if b, e := os.ReadFile(name); e != nil || len(b) != 0 {
+		t.Fatal("rollback failed")
+	}
+	if e := applyUpdate(context.Background(), d, edits, func() error { return nil }); e != nil {
+		t.Fatal(e)
+	}
+	if b, e := os.ReadFile(name); e != nil || string(b) != "new" {
+		t.Fatal("file not updated")
+	}
+	edits[0].data = []byte("unexpected")
+	if e := applyUpdate(context.Background(), d, edits, func() error { return nil }); e == nil {
+		t.Fatal("overwrote unexpected file")
+	}
+}

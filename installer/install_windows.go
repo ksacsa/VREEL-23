@@ -37,7 +37,7 @@ func registered() bool {
 func install(ctx context.Context, update progress) error {
 	if exists(dir) {
 		if registered() && exists(filepath.Join(dir, app)) {
-			return integrate()
+			return upgrade(ctx, update)
 		}
 		return fmt.Errorf("папка установки уже занята. Проверьте %s", dir)
 	}
@@ -112,7 +112,7 @@ func integrate() error {
 		return e
 	}
 	defer k.Close()
-	for n, v := range map[string]string{"DisplayName": title, "DisplayVersion": "8.4.0 Soft Preview 1", "InstallLocation": dir, "DisplayIcon": filepath.Join(dir, app), "UninstallString": `"` + filepath.Join(dir, setup) + `" /uninstall`} {
+	for n, v := range map[string]string{"DisplayName": title, "DisplayVersion": version, "InstallLocation": dir, "DisplayIcon": filepath.Join(dir, app), "UninstallString": `"` + filepath.Join(dir, setup) + `" /uninstall`} {
 		if e = k.SetStringValue(n, v); e != nil {
 			return e
 		}

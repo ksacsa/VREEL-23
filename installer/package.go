@@ -14,10 +14,10 @@ import (
 	"time"
 )
 
-const archive = "VREEL-23-Soft-win-x64.zip"
-const url = "https://raw.githubusercontent.com/ksacsa/VREEL-23/1313df3e160e100cdcb91a07f8f4184a1ea3160c/" + archive
-const digest = "5ce0dc4f069f485a24b229a3de24aab4fee20fa349d4f1eb7e4cb0abbf23af2c"
-const size = 80864661
+const archive = "VREEL-23-Flow-win-x64.zip"
+const url = "https://raw.githubusercontent.com/ksacsa/VREEL-23/fffa86e425799f9dea6e0731e2f8a4180e69ecf0/" + archive
+const digest = "3d048f1ec25c40bc8b592b2464abfa8a3079795b1a997f6e181a3d7bd791543b"
+const size = 80876495
 
 //go:embed files.txt
 var files string

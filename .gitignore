@@ -6,3 +6,4 @@ obj/
 
 installer/*.syso
 installer/*.exe
+installer/payload/

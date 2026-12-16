@@ -32,7 +32,7 @@ foreach(var (name,lib,cls,hash) in new[]{("Vreel.Core","Fix","LibraryExtras","7a
   var il=Get("Write").Body.GetILProcessor();var start=il.Body.Instructions.First();
   il.InsertBefore(start,Instruction.Create(OpCodes.Ldarg_1));il.InsertBefore(start,Instruction.Create(OpCodes.Call,Hook("Unique")));
  }else{
-  End(".ctor","Attach",true);End("ApplyAppearance","Paint",true);End("RefreshOverview","Home",true);
+  End(".ctor","Attach",true);End("ApplyAppearance","Paint",true);End("RefreshOverview","Home",true);End("RefreshLibrary","Filtered",true);
   Swap("Hover","Hover",2);Swap("ApplyGlass","Glass",1);
   foreach(var a in m.GetTypes().Where(z=>z.Name=="MainWindow"||z.DeclaringType?.Name=="MainWindow").SelectMany(z=>z.Methods).Where(a=>a.HasBody)){
    foreach(var i in a.Body.Instructions){
