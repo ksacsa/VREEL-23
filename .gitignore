@@ -3,3 +3,6 @@ preview/
 bin/
 obj/
 *.user
+
+installer/*.syso
+installer/*.exe
