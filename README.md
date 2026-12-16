@@ -1,6 +1,6 @@
 # VREEL 23 · Soft
 
-[Скачать для Windows x64](https://github.com/ksacsa/VREEL-23/releases/download/soft-preview-1/VREEL-23-Soft-win-x64.zip) · [Запись интерфейса](docs/demo.mp4) · [Оформление](docs/appearance.png)
+[Скачать для Windows x64](https://raw.githubusercontent.com/ksacsa/VREEL-23/1313df3e160e100cdcb91a07f8f4184a1ea3160c/VREEL-23-Soft-win-x64.zip) · [Запись интерфейса](docs/demo.mp4) · [Оформление](docs/appearance.png)
 
 Предварительная версия на базе VREEL 8.4.0. В комплекте есть среда .NET 10 и исходный APK пульта. Оригинальный архив сохранён в `aaa.zip`.
 

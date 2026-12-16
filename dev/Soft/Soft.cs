@@ -158,7 +158,7 @@ public static class Soft {
   w.PreviewKeyDown+=(_,e)=>{
    if(Keyboard.Modifiers==ModifierKeys.Control&&e.Key==Key.K){
     Go(w,Field<int>(w,"overviewIndex").ToString());Mode(true);
-    w.Dispatcher.BeginInvoke(new Action(()=>{finder.Focus();finder.SelectAll();}));e.Handled=true;
+    w.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input,new Action(()=>{finder.Focus();finder.SelectAll();}));e.Handled=true;
    }
   };
   var status=Field<TextBlock>(w,"Status");
@@ -215,7 +215,7 @@ public static class Soft {
    if(Keyboard.Modifiers==ModifierKeys.Control&&e.Key==Key.OemComma){Go(w,"5");e.Handled=true;}
    if(e.Key==Key.Escape&&q.IsKeyboardFocusWithin&&q.Text.Length>0){q.Clear();e.Handled=true;}
    if(Keyboard.Modifiers==ModifierKeys.Control&&e.Key==Key.F&&Field<TabControl>(w,"Pages").SelectedIndex!=0&&Keyboard.FocusedElement is not TextBox){
-    Go(w,"Games");w.Dispatcher.BeginInvoke(new Action(()=>{q.Focus();q.SelectAll();}));e.Handled=true;
+    Go(w,"Games");w.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input,new Action(()=>{q.Focus();q.SelectAll();}));e.Handled=true;
    }
   };
   Dashboard(w); w.Loaded+=(_,_)=>{Home(w);};
